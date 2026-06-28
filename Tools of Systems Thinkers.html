@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools of Systems Thinkers</title>
+<style>
+  :root{
+    --ink:#1c1b18;
+    --muted:#605b52;
+    --rule:#e3ddd2;
+    --accent:#9a5b2c;
+    --accent-soft:#f4ede2;
+    --bg:#faf7f1;
+    --term:#7a3f17;
+    --green:#4e7d54;
+    --red:#b0533a;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    font-size:18px;line-height:1.7;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:48px 24px 96px;}
+  h1,h2,h3,.kicker,.tag,.goal-label,nav,.cap,.why-label{
+    font-family:-apple-system,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;
+  }
+  header{border-bottom:2px solid var(--ink);padding-bottom:28px;margin-bottom:40px;}
+  .kicker{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--accent);font-weight:600;margin:0 0 14px;}
+  h1{font-size:40px;line-height:1.12;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;}
+  .author{font-style:italic;color:var(--muted);font-size:19px;margin:0 0 22px;}
+  .meta{font-size:14px;color:var(--muted);line-height:1.6;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;}
+  .meta strong{color:var(--ink);font-weight:600;}
+  .goal{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 18px;margin-top:18px;border-radius:0 6px 6px 0;font-size:15px;line-height:1.55;font-family:-apple-system,system-ui,sans-serif;}
+  .goal-label{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--accent);font-weight:700;margin-bottom:5px;}
+
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--accent);margin:58px 0 4px;}
+  .section-title{font-family:Georgia,serif;font-size:27px;font-weight:700;letter-spacing:-.01em;margin:2px 0 20px;line-height:1.2;color:var(--ink);}
+  h3{font-size:20px;font-weight:700;margin:38px 0 10px;color:var(--ink);}
+  p{margin:0 0 18px;}
+  .thesis{font-size:24px;line-height:1.45;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:22px 0;margin:0 0 6px;}
+  .term{color:var(--term);font-weight:700;}
+  hr{border:0;border-top:1px solid var(--rule);margin:46px 0;}
+
+  nav{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:18px 22px;margin:0 0 8px;font-size:14.5px;}
+  nav .nl{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:10px;}
+  nav ol{margin:0;padding-left:20px;}
+  nav li{margin:3px 0;}
+  nav a{color:var(--accent);text-decoration:none;}
+  nav a:hover{text-decoration:underline;}
+
+  /* depth callout: why an idea earned its place */
+  .why{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 16px 4px;margin:6px 0 22px;}
+  .why-label{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;color:var(--accent);font-weight:700;margin-bottom:4px;}
+  .why p{font-size:15.5px;line-height:1.55;margin-bottom:10px;}
+
+  figure{margin:24px 0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:20px 18px 12px;text-align:center;}
+  figure svg{width:100%;height:auto;max-width:560px;display:block;margin:0 auto;}
+  .cap{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.45;}
+  .cap b{color:var(--ink);font-weight:600;}
+
+  .tool{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:22px 22px 8px;margin:20px 0;}
+  .tool .tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;background:var(--accent-soft);color:var(--accent);font-weight:700;padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .tool h3{margin-top:0;}
+  .tool .use{font-size:14.5px;color:var(--muted);font-family:-apple-system,system-ui,sans-serif;}
+  .tool .use strong{color:var(--ink);}
+
+  .card{border:1px solid var(--rule);border-radius:8px;padding:18px 20px;background:#fff;margin:16px 0;}
+  .card.up{border-left:3px solid var(--green);}
+  .card.down{border-left:3px solid var(--red);}
+  .card h3{margin-top:0;font-size:16px;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;font-size:16px;line-height:1.55;}
+
+  ol.acts{margin:0;padding:0;list-style:none;counter-reset:a;}
+  ol.acts li{position:relative;padding:14px 0 14px 46px;border-bottom:1px solid #efe9de;font-size:17.5px;line-height:1.5;}
+  ol.acts li:last-child{border-bottom:0;}
+  ol.acts li::before{counter-increment:a;content:counter(a);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-family:-apple-system,system-ui,sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .acts b{color:var(--term);}
+
+  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);font-family:-apple-system,system-ui,sans-serif;}
+
+  @media(max-width:480px){
+    body{font-size:17px;}
+    h1{font-size:31px;}
+    .thesis{font-size:21px;}
+    .section-title{font-size:23px;}
+    .wrap{padding:32px 18px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Actionable Book Summary · Adler's Four Questions</p>
+  <h1>Tools of Systems Thinkers</h1>
+  <p class="author">Albert Rutherford (2021)</p>
+  <div class="meta">
+    <strong>Source:</strong> your Apple Books copy (EPUB) — text and diagrams.<br>
+    <strong>Read through:</strong> Mortimer Adler's analytical-reading framework. Diagrams redrawn from the book.
+  </div>
+  <div class="goal">
+    <span class="goal-label">Your stated goal</span>
+    Execute your work better — stop thinking so short-term, stop treating related things as unrelated. Sharpen independent, systematic thinking as a durable edge now that AI is everywhere.
+  </div>
+</header>
+
+<nav>
+  <div class="nl">In this summary</div>
+  <ol>
+    <li><a href="#thesis">The thesis</a></li>
+    <li><a href="#spine">The spine</a></li>
+    <li><a href="#args">Key ideas, in depth — and why each earned its place</a></li>
+    <li><a href="#critical">Critical read</a></li>
+    <li><a href="#do">What to do — 8 moves</a></li>
+  </ol>
+</nav>
+
+<!-- Q1 -->
+<h2 id="thesis">Adler Q1 · What the whole book is about</h2>
+<div class="section-title">The thesis</div>
+<p class="thesis">Most problems repeat because we fix isolated symptoms with linear "A→B→C" thinking; switching to a circular, whole-system view — and drawing it on paper with five simple mapping tools — lets you find the root cause and intervene where it actually moves things.</p>
+
+<h2 id="spine">Adler Q1 · The spine</h2>
+<p>The book has two halves. The <strong>front half</strong> (intro + Ch. 1–2) installs the mindset and the vocabulary — what a system is, why linear thinking fails, and how your own <span class="term">mental models</span> bias every read. The <strong>back half</strong> (Ch. 3–7) is a toolkit deliberately ordered easy→hard, like levels in a game: each tool is a jumping board to the next — <span class="term">cluster map → interconnected circle → causal loop diagram → behavior-over-time graph → stock-and-flow diagram</span>. The ordering is itself an argument: you don't start rigorous, you start messy and refine.</p>
+
+<!-- Q2 -->
+<h2 id="args">Adler Q2 · What is said, in detail</h2>
+<div class="section-title">The key ideas — and why each earned its place</div>
+<p>Rutherford cut a whole manuscript down to a handful of ideas and five tools. Below, each one is examined for what he's really claiming and <em>why he kept it</em> — what the book would lose without it.</p>
+
+<h3>1 · The core move: from symptom to structure</h3>
+<p>Our brains evolved for fast, linear, energy-cheap thinking (the brain burns ~20% of your energy, so it economises). That's fine for simple choices but it makes us patch the <em>symptom</em> — the panic attack, the bad sleep, the dropped sales — while the <span class="term">root cause</span> keeps regenerating it. Systems thinking is the opposite stance: treat the world as interdependent loops, find the structure producing the symptom, and act there.</p>
+
+<figure>
+  <svg viewBox="0 0 600 300" role="img" aria-label="Linear chain versus a circular loop">
+    <defs>
+      <marker id="ah1" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9a5b2c"/></marker>
+    </defs>
+    <text x="20" y="26" font-size="12" fill="#605b52" font-weight="700" letter-spacing="1.5">LINEAR — a fix that ends</text>
+    <rect x="20" y="42" width="120" height="46" rx="7" fill="#f4ede2" stroke="#9a5b2c" stroke-width="1.2"/>
+    <text x="80" y="70" font-size="13" fill="#1c1b18" text-anchor="middle">Symptom</text>
+    <line x1="146" y1="65" x2="206" y2="65" stroke="#9a5b2c" stroke-width="1.4" marker-end="url(#ah1)"/>
+    <rect x="212" y="42" width="120" height="46" rx="7" fill="#f4ede2" stroke="#9a5b2c" stroke-width="1.2"/>
+    <text x="272" y="70" font-size="13" fill="#1c1b18" text-anchor="middle">Quick fix</text>
+    <line x1="338" y1="65" x2="398" y2="65" stroke="#9a5b2c" stroke-width="1.4" marker-end="url(#ah1)"/>
+    <rect x="404" y="42" width="120" height="46" rx="7" fill="#f4ede2" stroke="#9a5b2c" stroke-width="1.2"/>
+    <text x="464" y="66" font-size="13" fill="#1c1b18" text-anchor="middle">Temporary</text>
+    <text x="464" y="81" font-size="13" fill="#1c1b18" text-anchor="middle">relief</text>
+    <text x="535" y="70" font-size="20" fill="#b0533a">✕</text>
+    <text x="464" y="108" font-size="11" fill="#605b52" text-anchor="middle">root untouched → returns</text>
+
+    <text x="20" y="160" font-size="12" fill="#605b52" font-weight="700" letter-spacing="1.5">CIRCULAR — a loop you can act on</text>
+    <circle cx="300" cy="225" r="62" fill="none" stroke="#cfc6b6" stroke-width="1" stroke-dasharray="3 4"/>
+    <rect x="244" y="178" width="112" height="40" rx="7" fill="#fff" stroke="#9a5b2c" stroke-width="1.2"/>
+    <text x="300" y="203" font-size="12.5" fill="#1c1b18" text-anchor="middle">Root cause</text>
+    <rect x="350" y="240" width="120" height="40" rx="7" fill="#fff" stroke="#9a5b2c" stroke-width="1.2"/>
+    <text x="410" y="265" font-size="12.5" fill="#1c1b18" text-anchor="middle">Symptom</text>
+    <rect x="130" y="240" width="120" height="40" rx="7" fill="#fff" stroke="#9a5b2c" stroke-width="1.2"/>
+    <text x="190" y="265" font-size="12.5" fill="#1c1b18" text-anchor="middle">Your fix</text>
+    <path d="M356,205 Q420,210 410,238" fill="none" stroke="#9a5b2c" stroke-width="1.4" marker-end="url(#ah1)"/>
+    <path d="M350,268 Q300,300 250,268" fill="none" stroke="#9a5b2c" stroke-width="1.4" marker-end="url(#ah1)"/>
+    <path d="M190,238 Q180,210 244,205" fill="none" stroke="#9a5b2c" stroke-width="1.4" marker-end="url(#ah1)"/>
+    <text x="300" y="230" font-size="15" fill="#9a5b2c" text-anchor="middle" font-style="italic">loops</text>
+  </svg>
+  <div class="cap"><b>Linear vs circular thinking</b> — the distinction the whole book hangs on (redrawn from the book's opening argument).</div>
+</figure>
+
+<div class="why"><span class="why-label">Why this earned its place</span>
+<p>It's the book's entire motive. Cut it and there's no reason to learn a single tool — every map that follows is just a way to travel from symptom to structure. He opens with it because it reframes what "solving" even means.</p></div>
+
+<h3>2 · The mechanism: feedback loops</h3>
+<p>Five named concepts carry the vocabulary — <span class="term">interconnectedness</span>, <span class="term">synthesis</span> (building the picture up; he calls it the <em>goal</em> of systems thinking), <span class="term">emergence</span> (the whole behaving in ways its parts don't), <span class="term">causality</span>, and the load-bearing one: <span class="term">feedback loops</span>. Loops come in two kinds — <span class="term">reinforcing</span> (snowballs: weight gain, compound interest) and <span class="term">balancing</span> (self-correcting: predator/prey). This is the actual answer to "why do problems repeat?" They repeat because a loop keeps re-creating them.</p>
+
+<div class="why"><span class="why-label">Why this earned its place</span>
+<p>You can't map what you can't name. The other four concepts are framing; feedback loops are the working part — every diagram in the back half exists to find and label a loop. Without this idea the tools would have nothing to hunt for.</p></div>
+
+<h3>3 · The discipline that makes it usable: boundaries</h3>
+<p>If everything connects, where do you start? You'd be paralysed. The skill is knowing where to stop: a <span class="term">system boundary</span> is the line between what's in scope and what isn't, and the trick is that <strong>the defining question <em>is</em> the boundary</strong>. "How do we reverse global warming?" and "what can we do today to slow it?" produce completely different maps. Pick the question precisely and the scope draws itself.</p>
+
+<div class="why"><span class="why-label">Why this earned its place</span>
+<p>This is the answer to the obvious objection that sinks most "everything is connected" philosophies — that they're too vague to act on. Boundaries are what turn a nice worldview into a usable method. For your goal, it's the single most practical idea in the book: a sharp question is what stops short-term overwhelm.</p></div>
+
+<h3>4 · The calibration layer: mental models</h3>
+<p>The biggest distortion in any map is the person drawing it. Your <span class="term">mental models</span> are your mostly-unconscious worldview; they speed you up but silently discard whatever doesn't fit ("<span class="term">fossilized mental models</span>"). His fix is a three-step modeler's discipline: <span class="term">Define</span> (one precise question), <span class="term">Expand</span> (leave your echo chamber, fight confirmation bias, seek the view you'd dismiss), <span class="term">Aggregate</span> (generalise at the right level — neither too broad nor too fine). "All models are wrong, but some are useful."</p>
+
+<div class="why"><span class="why-label">Why this earned its place</span>
+<p>The tools are only as good as the thinker holding them, so he installs a calibration step before handing them over. <strong>Expand</strong> is the part that matters most for your AI-era goal: independent thinking isn't having a model, it's knowing yours is partial and deliberately stress-testing it against others'.</p></div>
+
+<h3>5 · The two most-ignored mechanics: delays &amp; stocks</h3>
+<p><span class="term">Delays</span> — perception, response, delivery — are why a good intervention looks like a failure before it works, and why people overreact and start firefighting. <span class="term">Stocks</span> (a quantity at a moment: savings, inventory, stress, goodwill) change <em>slowly</em> and act as buffers; <span class="term">flows</span> are the rates that fill or drain them. The quiet insight: we fixate on inflows and on <em>adding</em>, and forget that cutting the outflow (spend less) reaches the same goal.</p>
+
+<div class="why"><span class="why-label">Why this earned its place</span>
+<p>These are the counterintuitive bits — the difference between a naive map and a useful one. He keeps them because they directly explain the short-term trap you named: delays make you impatient, and the inflow-bias makes you chase "more" when "less waste" was the move.</p></div>
+
+<hr>
+<h3>The toolkit — five tools, easy to rigorous</h3>
+<p>Each tool is one rung up in precision, and each is a jumping board to the next. The diagrams below are redrawn from the book's own examples.</p>
+
+<div class="tool">
+  <span class="tag">Tool 1 · easiest</span>
+  <h3>Cluster Map</h3>
+  <p>Central problem in the middle; dump <em>every</em> related idea around it, then connect them. The nodes with the most lines into them are your real bottlenecks. Deliberately messy — pure brainstorming, no right answers.</p>
+  <figure>
+    <svg viewBox="0 0 600 330" role="img" aria-label="Cluster map of Ed's stress with two bottleneck nodes">
+      <line x1="300" y1="165" x2="120" y2="60" stroke="#cfc6b6" stroke-width="1"/>
+      <line x1="300" y1="165" x2="470" y2="70" stroke="#9a5b2c" stroke-width="1.6"/>
+      <line x1="300" y1="165" x2="95" y2="180" stroke="#9a5b2c" stroke-width="1.6"/>
+      <line x1="300" y1="165" x2="500" y2="185" stroke="#cfc6b6" stroke-width="1"/>
+      <line x1="300" y1="165" x2="160" y2="285" stroke="#cfc6b6" stroke-width="1"/>
+      <line x1="300" y1="165" x2="430" y2="285" stroke="#cfc6b6" stroke-width="1"/>
+      <line x1="470" y1="80" x2="500" y2="185" stroke="#cfc6b6" stroke-width="1"/>
+      <line x1="95" y1="180" x2="160" y2="285" stroke="#cfc6b6" stroke-width="1"/>
+      <line x1="95" y1="180" x2="120" y2="62" stroke="#cfc6b6" stroke-width="1"/>
+      <line x1="430" y1="285" x2="160" y2="285" stroke="#cfc6b6" stroke-width="1"/>
+
+      <rect x="248" y="146" width="104" height="42" rx="8" fill="#9a5b2c"/>
+      <text x="300" y="172" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">High stress</text>
+
+      <rect x="408" y="50" width="128" height="40" rx="8" fill="#fff" stroke="#9a5b2c" stroke-width="2"/>
+      <text x="472" y="68" font-size="12" fill="#1c1b18" text-anchor="middle" font-weight="700">Can't say no</text>
+      <text x="472" y="83" font-size="9.5" fill="#9a5b2c" text-anchor="middle">◆ bottleneck</text>
+
+      <rect x="20" y="160" width="130" height="40" rx="8" fill="#fff" stroke="#9a5b2c" stroke-width="2"/>
+      <text x="85" y="178" font-size="12" fill="#1c1b18" text-anchor="middle" font-weight="700">Never enough</text>
+      <text x="85" y="193" font-size="9.5" fill="#9a5b2c" text-anchor="middle">◆ bottleneck</text>
+
+      <rect x="58" y="42" width="124" height="38" rx="8" fill="#f4ede2" stroke="#cbb9a3" stroke-width="1"/>
+      <text x="120" y="65" font-size="11.5" fill="#605b52" text-anchor="middle">Demanding father</text>
+      <rect x="438" y="166" width="128" height="38" rx="8" fill="#f4ede2" stroke="#cbb9a3" stroke-width="1"/>
+      <text x="502" y="189" font-size="11.5" fill="#605b52" text-anchor="middle">Overworked / exploited</text>
+      <rect x="96" y="266" width="124" height="38" rx="8" fill="#f4ede2" stroke="#cbb9a3" stroke-width="1"/>
+      <text x="158" y="289" font-size="11.5" fill="#605b52" text-anchor="middle">Poor sleep</text>
+      <rect x="372" y="266" width="120" height="38" rx="8" fill="#f4ede2" stroke="#cbb9a3" stroke-width="1"/>
+      <text x="432" y="289" font-size="11.5" fill="#605b52" text-anchor="middle">Too much coffee</text>
+    </svg>
+    <div class="cap"><b>Ed's cluster map</b> (simplified) — a dozen symptoms, but two nodes touch everything: <i>"can't say no"</i> and <i>"never enough."</i> Those are where to intervene.</div>
+  </figure>
+  <p class="use"><strong>Use when:</strong> a problem feels tangled and you don't yet know what's driving it.</p>
+</div>
+
+<div class="tool">
+  <span class="tag">Tool 2</span>
+  <h3>Interconnected Circle Map</h3>
+  <p>Take the cluster's key elements, place 5–10 as nouns around a circle, draw <em>only direct causal arrows</em> across the middle (marked <strong>s</strong> = same direction, <strong>o</strong> = opposite), then hunt for closed loops. Each loop is a story you can tell and label reinforcing or balancing.</p>
+  <figure>
+    <svg viewBox="0 0 520 300" role="img" aria-label="Interconnected circle map of Walter White's decisions">
+      <defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9a5b2c"/></marker></defs>
+      <circle cx="260" cy="150" r="118" fill="none" stroke="#1c1b18" stroke-width="1.3"/>
+      <text x="150" y="44" font-size="11.5" fill="#1c1b18" text-anchor="middle">Concern about</text>
+      <text x="150" y="58" font-size="11.5" fill="#1c1b18" text-anchor="middle">mortality</text>
+      <text x="372" y="50" font-size="11.5" fill="#1c1b18" text-anchor="middle">Money earned</text>
+      <text x="150" y="252" font-size="11.5" fill="#1c1b18" text-anchor="middle">Willingness</text>
+      <text x="150" y="266" font-size="11.5" fill="#1c1b18" text-anchor="middle">to cook</text>
+      <text x="372" y="258" font-size="11.5" fill="#1c1b18" text-anchor="middle">Level of danger</text>
+      <!-- money -> concern (o, top) -->
+      <line x1="330" y1="78" x2="196" y2="78" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah2)"/>
+      <text x="312" y="72" font-size="11" fill="#9a5b2c">o</text>
+      <!-- concern -> willingness (s, left) -->
+      <line x1="172" y1="100" x2="172" y2="212" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah2)"/>
+      <text x="160" y="120" font-size="11" fill="#9a5b2c">s</text>
+      <!-- willingness -> money (s, diagonal up) -->
+      <line x1="196" y1="222" x2="338" y2="92" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah2)"/>
+      <text x="330" y="118" font-size="11" fill="#9a5b2c">s</text>
+      <!-- willingness -> danger (s, bottom) -->
+      <line x1="196" y1="232" x2="330" y2="232" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah2)"/>
+      <text x="312" y="246" font-size="11" fill="#9a5b2c">s</text>
+    </svg>
+    <div class="cap"><b>Walter White's decisions</b> (from <i>Breaking Bad</i>) — the book's example. The arrows expose two loops: cooking earns money which eases his fear (balancing), but also raises danger which feeds it (reinforcing).</div>
+  </figure>
+  <p class="use"><strong>Use when:</strong> you want feedback loops without full rigor — the stepping stone to a causal loop diagram.</p>
+</div>
+
+<div class="tool">
+  <span class="tag">Tool 3 · the workhorse</span>
+  <h3>Causal Loop Diagram (CLD)</h3>
+  <p>Nouns as elements, arrows labelled <strong>s/o</strong>, the loop marked <strong>R</strong> (reinforcing) or <strong>B</strong> (balancing). "Going Deeper": hang a thought-bubble on human-choice links to surface hidden motives. Two guardrails — watch for <span class="term">ambiguous links</span> (effect could go either way), and never draw a causal arrow where there's only <span class="term">correlation</span> (ice cream doesn't cause murder — heat drives both).</p>
+  <figure>
+    <svg viewBox="0 0 520 300" role="img" aria-label="Reinforcing causal loop of revenue pressure">
+      <defs><marker id="ah3" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9a5b2c"/></marker></defs>
+      <text x="260" y="160" font-size="30" fill="#cbb9a3" text-anchor="middle" font-weight="700">R</text>
+      <text x="118" y="120" font-size="12" fill="#1c1b18" text-anchor="middle">Profits</text>
+      <text x="260" y="52" font-size="12" fill="#1c1b18" text-anchor="middle">Revenue pressure</text>
+      <text x="402" y="120" font-size="12" fill="#1c1b18" text-anchor="middle">Pressure to ship</text>
+      <text x="402" y="135" font-size="12" fill="#1c1b18" text-anchor="middle">more products</text>
+      <text x="402" y="250" font-size="12" fill="#1c1b18" text-anchor="middle">Low-quality output</text>
+      <text x="118" y="250" font-size="12" fill="#1c1b18" text-anchor="middle">Rising costs</text>
+      <path d="M132,108 Q175,62 240,52" fill="none" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah3)"/>
+      <text x="170" y="70" font-size="11" fill="#9a5b2c">o</text>
+      <path d="M300,54 Q360,70 392,104" fill="none" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah3)"/>
+      <text x="362" y="78" font-size="11" fill="#9a5b2c">s</text>
+      <path d="M412,142 Q430,185 412,232" fill="none" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah3)"/>
+      <text x="430" y="190" font-size="11" fill="#9a5b2c">s</text>
+      <path d="M372,250 Q260,278 150,250" fill="none" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah3)"/>
+      <text x="258" y="276" font-size="11" fill="#9a5b2c">s</text>
+      <path d="M112,232 Q92,180 108,132" fill="none" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah3)"/>
+      <text x="88" y="188" font-size="11" fill="#9a5b2c">o</text>
+    </svg>
+    <div class="cap"><b>A reinforcing loop</b> (the book's self-publisher example) — chasing revenue by shipping faster drops quality and lifts cost, which cuts profit, which raises the pressure again.</div>
+  </figure>
+  <p class="use"><strong>Use when:</strong> you need to capture and communicate <em>why</em> a dynamic keeps happening.</p>
+</div>
+
+<div class="tool">
+  <span class="tag">Tool 4</span>
+  <h3>Behavior-Over-Time Graph (BOTG)</h3>
+  <p>Time on the x-axis, the variable on the y-axis. Forces you off the "event level" to see the <em>pattern</em>. Works for soft variables too (morale, loyalty, motivation), and isn't limited to the data you happen to have.</p>
+  <figure>
+    <svg viewBox="0 0 520 280" role="img" aria-label="Behavior over time graph of sales and profits">
+      <defs><marker id="ah4" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#605b52"/></marker></defs>
+      <line x1="70" y1="30" x2="70" y2="230" stroke="#605b52" stroke-width="1.3" marker-end="url(#ah4)"/>
+      <line x1="70" y1="230" x2="470" y2="230" stroke="#605b52" stroke-width="1.3" marker-end="url(#ah4)"/>
+      <text x="40" y="60" font-size="12" fill="#605b52">change</text>
+      <text x="440" y="255" font-size="12" fill="#605b52">time</text>
+      <path d="M85,180 C200,175 300,120 430,55" fill="none" stroke="#9a5b2c" stroke-width="2.4"/>
+      <text x="436" y="58" font-size="11.5" fill="#9a5b2c" font-weight="700">Sales</text>
+      <path d="M85,175 C180,110 300,110 430,170" fill="none" stroke="#1c1b18" stroke-width="2.4"/>
+      <text x="436" y="174" font-size="11.5" fill="#1c1b18" font-weight="700">Profits</text>
+      <path d="M85,200 L430,200" fill="none" stroke="#605b52" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <text x="436" y="204" font-size="11" fill="#605b52">Releases</text>
+    </svg>
+    <div class="cap"><b>The author's business over time</b> — sales still climb while profit rolls over. One bad quarter is an event; this curve is the pattern that tells you to look deeper before firing anyone.</div>
+  </figure>
+  <p class="use"><strong>Use when:</strong> you're reacting to a single data point and need to know if it's a blip or a trend.</p>
+</div>
+
+<div class="tool">
+  <span class="tag">Tool 5 · most rigorous</span>
+  <h3>Stock-and-Flow Diagram</h3>
+  <p>A <span class="term">stock</span> is a quantity at a moment; <span class="term">flows</span> are the rates that fill or drain it. We fixate on inflows and ignore outflows — you grow savings by spending less, not only earning more. And stocks change <em>slowly</em>, which is exactly why real interventions lag your effort.</p>
+  <figure>
+    <svg viewBox="0 0 520 200" role="img" aria-label="Stock and flow diagram of a bank account">
+      <defs><marker id="ah5" markerWidth="11" markerHeight="11" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#9a5b2c"/></marker></defs>
+      <ellipse cx="60" cy="70" rx="34" ry="22" fill="#efe7d8" stroke="#cbb9a3" stroke-width="1"/>
+      <rect x="200" y="48" width="120" height="46" rx="4" fill="#2d2a26"/>
+      <text x="260" y="76" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Bank account</text>
+      <ellipse cx="460" cy="70" rx="34" ry="22" fill="#efe7d8" stroke="#cbb9a3" stroke-width="1"/>
+      <line x1="96" y1="70" x2="196" y2="70" stroke="#9a5b2c" stroke-width="2.4" marker-end="url(#ah5)"/>
+      <text x="146" y="60" font-size="11.5" fill="#1c1b18" text-anchor="middle">paycheck</text>
+      <text x="146" y="88" font-size="9.5" fill="#605b52" text-anchor="middle">(inflow)</text>
+      <line x1="322" y1="70" x2="422" y2="70" stroke="#9a5b2c" stroke-width="2.4" marker-end="url(#ah5)"/>
+      <text x="372" y="60" font-size="11.5" fill="#1c1b18" text-anchor="middle">spending</text>
+      <text x="372" y="88" font-size="9.5" fill="#605b52" text-anchor="middle">(outflow)</text>
+      <path d="M250,96 Q180,150 150,96" fill="none" stroke="#9a5b2c" stroke-width="1.3" marker-end="url(#ah5)"/>
+      <text x="196" y="150" font-size="11" fill="#9a5b2c" text-anchor="middle">R · interest compounds</text>
+    </svg>
+    <div class="cap"><b>A bank account as stock-and-flow</b> — the level depends on both flows. Earn more <i>or</i> spend less; the interest loop (R) makes a big stock grow faster.</div>
+  </figure>
+  <p class="use"><strong>Use when:</strong> you need a calculable model of accumulation and rate — and to remember why results lag effort.</p>
+</div>
+
+<!-- Q3 -->
+<hr>
+<h2 id="critical">Adler Q3 · Is it true?</h2>
+<div class="section-title">Critical read</div>
+<div class="card up">
+  <h3>What holds up</h3>
+  <ul>
+    <li>Symptom-vs-root-cause and the linear/circular distinction are genuinely useful, correctly sourced (Forrester, Meadows, Sterman, Kim).</li>
+    <li>"Define the question = draw the boundary" is the strongest, most reusable idea for everyday work.</li>
+    <li>Stocks-change-slowly honestly explains why good interventions feel like they're failing before they work.</li>
+    <li>Tool-by-tool with worked examples makes it a usable manual, not a philosophy lecture.</li>
+  </ul>
+</div>
+<div class="card down">
+  <h3>What to question</h3>
+  <ul>
+    <li>It's a primer, not original work — largely a clear repackaging of Meadows' <em>Thinking in Systems</em> and TheSystemsThinker.com. Read Meadows next.</li>
+    <li>Thin on the hard part: it teaches you to <em>map</em> a system but barely how to validate a model or confirm your intervention worked.</li>
+    <li>"Find the root cause and solve it for good" oversells it — complex systems rarely have one fixable root, as the book half-admits.</li>
+    <li>Repetitive and padded with filler examples; skim, don't study every line.</li>
+  </ul>
+</div>
+
+<!-- Q4 -->
+<hr>
+<h2 id="do">Adler Q4 · What of it?</h2>
+<div class="section-title">What to do — 8 moves</div>
+<p style="color:var(--muted);font-family:-apple-system,system-ui,sans-serif;font-size:15px;">Eight, not eighty — ordered to your goal: execute better, think longer-term, see connections, stay independent against the AI tide. Do these.</p>
+<ol class="acts">
+  <li>Before fixing anything, ask: <b>am I treating the symptom or the cause?</b></li>
+  <li>Write the single precise question first — it draws your scope and kills overwhelm.</li>
+  <li>When a problem feels tangled, cluster-map it; act on the node with the most arrows.</li>
+  <li>Plot it over time before reacting — tell a blip from a trend.</li>
+  <li>Account for delay: expect results to lag, and don't over-correct early.</li>
+  <li>For any action, name its second-order and loop-back effects before committing.</li>
+  <li>Treat every AI answer as one model — map with it, but pick the leverage point yourself.</li>
+  <li>Deliberately seek the view you'd dismiss; combine models instead of trusting one.</li>
+</ol>
+
+<footer>
+  Summarized via the actionable-book-summarizer skill · Adler's four questions, focused on your stated goal · Source: Apple Books EPUB, diagrams redrawn from the book.
+</footer>
+
+</div>
+</body>
+</html>
